@@ -1,15 +1,23 @@
-# ArutConnect Strategy Feed
+# Arut Connect: обход блокировки Discord на Windows
 
-Official online strategy feed for **Arut Connect**.
+Arut Connect помогает восстановить доступ к Discord (Дискорду) на Windows, если приложение не открывается, сообщения не загружаются или не работает голосовая связь.
 
-This repository contains only declarative strategy definitions. Arut Connect does **not** download or replace `ArutConnect.exe`, `winws.exe`, WinDivert drivers, DLLs or SYS files from this feed.
+## Скачать Arut Connect для Windows
 
-## Files
+**[Скачать для Windows](https://github.com/Arut11/ArutConnect-StrategyFeed/releases/latest)**
 
-- `manifest.json` — feed index with SHA-256 for every strategy definition.
-- `manifest.sig` — RSA/SHA-256 signature of the exact `manifest.json` bytes.
-- `PUBLIC_KEY.xml` — public verification key pinned by Arut Connect (not secret).
-- `strategies/*.json` — declarative `winws` argument templates validated by Arut Connect before activation.
-- `tools/verify-feed.ps1` — maintainer-side validation helper.
+На странице последнего релиза в разделе **Assets** скачайте `ArutConnectSetup.exe` и запустите установщик. Архивы `Source code` для установки не нужны.
 
-The private signing key must never be committed to this repository.
+Если автоматическая диагностика показывает «ОК», но Discord всё равно работает плохо, нажмите в Arut Connect кнопку «Discord работает плохо», чтобы повторно подобрать настройки для вашей сети.
+
+## Для разработчиков: каталог стратегий
+
+Это официальный каталог стратегий Arut Connect. В каталоге хранятся только декларативные описания стратегий. Из него приложение не скачивает и не заменяет `ArutConnect.exe`, `winws.exe`, драйверы WinDivert и файлы DLL или SYS. Установщик публикуется отдельно в разделе **Releases**.
+
+- `manifest.json`: список стратегий с контрольной суммой SHA-256 каждого файла.
+- `manifest.sig`: подпись RSA/SHA-256 исходного содержимого `manifest.json`.
+- `PUBLIC_KEY.xml`: открытый ключ, встроенный в Arut Connect для проверки подписи.
+- `strategies/*.json`: шаблоны параметров `winws`, которые Arut Connect проверяет перед применением.
+- `tools/verify-feed.ps1`: скрипт для проверки каталога.
+
+Закрытый ключ подписи нельзя добавлять в репозиторий.
